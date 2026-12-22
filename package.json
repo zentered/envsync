@@ -28,12 +28,14 @@
     "lib/*.js"
   ],
   "scripts": {
+    "check:package": "node scripts/check-package.js",
     "codestyle": "prettier --write \"./**/*.{js,md}\"",
     "dev": "node --watch --env-file=.env index.js",
     "lint": "eslint --fix .",
     "start": "node index.js",
     "test": "node --loader=esmock --test",
-    "prepare": "husky"
+    "prepare": "husky",
+    "prepublishOnly": "npm run check:package"
   },
   "commitlint": {
     "extends": [

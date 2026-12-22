@@ -46,6 +46,9 @@ jobs:
       - run: npm ci
       - run: npm test
 
+      # Runs before semantic-release, which pushes the tag before it publishes.
+      - run: npm run check:package
+
       - run: npx semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
