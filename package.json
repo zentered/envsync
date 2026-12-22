@@ -23,6 +23,10 @@
     "envsync": "./index.js"
   },
   "main": "index.js",
+  "files": [
+    "index.js",
+    "lib/*.js"
+  ],
   "scripts": {
     "codestyle": "prettier --write \"./**/*.{js,md}\"",
     "dev": "node --watch --env-file=.env index.js",
