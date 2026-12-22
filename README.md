@@ -45,9 +45,7 @@ AUTH0_CLIENT_SECRET=secret-value-from-gcp-project
 ```
 
 **Important**: The first variable in the example should be `GCP_PROJECT` as
-we're using that to determine the right project. A `keyfile.json`
-([Create and manage service account keys](https://cloud.google.com/iam/docs/creating-managing-service-account-keys))
-is required in the same folder as the `.env.example` file.
+we're using that to determine the right project.
 
 ### Installation & Usage
 
@@ -62,8 +60,22 @@ is required in the same folder as the `.env.example` file.
 1. An `.env.example` file (use `envsync//[variable]` to indicate a variable that
    should be fetched from Secrets Manager). The first variable should be
    `GCP_PROJECT` with the valid project id
-2. a `keyfile.json` from a Google Cloud Platform service account with Secrets
-   Manager API enabled, and permission to read secrets
+2. Google Cloud credentials with permission to read the secrets (role
+   `roles/secretmanager.secretAccessor`), in a project with the Secret Manager
+   API enabled
+
+`EnvSync` finds the credentials through
+[Application Default Credentials](https://cloud.google.com/docs/authentication/application-default-credentials).
+On your own machine, sign in once with the
+[gcloud CLI](https://cloud.google.com/sdk/docs/install):
+
+```bash
+gcloud auth application-default login
+```
+
+`EnvSync` does not read a key file from the project folder. If you must use a
+service account key, keep it outside the project and set
+`GOOGLE_APPLICATION_CREDENTIALS` to its path.
 
 `EnvSync` is a CLI tool. You can run it with `npx envsync` or add it as a
 `script` in `package.json`:
