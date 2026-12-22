@@ -14,9 +14,17 @@ const expected = [
   'package.json'
 ]
 
+// npm 10 runs `prepare` even with --ignore-scripts. --foreground-scripts=false
+// keeps its output out of the JSON.
 const stdout = execFileSync(
   'npm',
-  ['pack', '--dry-run', '--json', '--ignore-scripts'],
+  [
+    'pack',
+    '--dry-run',
+    '--json',
+    '--ignore-scripts',
+    '--foreground-scripts=false'
+  ],
   { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] }
 )
 
