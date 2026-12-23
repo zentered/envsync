@@ -49,6 +49,6 @@ jobs:
       # Runs before semantic-release, which pushes the tag before it publishes.
       - run: npm run check:package
 
-      - run: npx semantic-release
+      - run: npx semantic-release@25.0.9
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
