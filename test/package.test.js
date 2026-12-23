@@ -70,3 +70,16 @@ test('check-package fails when a runtime file is missing', async () => {
     assert.match(stderr, /Missing file in the package: lib\/readEnv\.js$/m)
   })
 })
+
+test('check-package fails when an imported module is not published', async () => {
+  await withPackageCopy(async (dir) => {
+    await fs.writeFile(path.join(dir, 'helper.js'), '')
+    await fs.appendFile(
+      path.join(dir, 'lib', 'readEnv.js'),
+      "import '../helper.js'\n"
+    )
+    const { status, stderr } = check(dir)
+    assert.equal(status, 1)
+    assert.match(stderr, /Missing file in the package: helper\.js$/m)
+  })
+})

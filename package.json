@@ -25,7 +25,7 @@
   "main": "index.js",
   "files": [
     "index.js",
-    "lib/*.js"
+    "lib/**/*.js"
   ],
   "scripts": {
     "check:package": "node scripts/check-package.js",

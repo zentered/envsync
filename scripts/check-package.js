@@ -1,7 +1,10 @@
-// Fails when the files that npm would publish differ from the list below.
+// Fails when the files that npm would publish differ from the list below, or
+// when a module that index.js imports is not published.
 // Runs in the current directory: `npm run check:package`.
 
 import { execFileSync } from 'child_process'
+import fs from 'fs'
+import path from 'path'
 
 const expected = [
   'LICENSE',
@@ -32,8 +35,23 @@ const stdout = execFileSync(
 const [{ files }] = Object.values(JSON.parse(stdout))
 const packed = files.map(({ path }) => path)
 
+// Every local module reachable from index.js
+const imported = new Set()
+function collectImports(file) {
+  if (imported.has(file)) return
+  imported.add(file)
+  const specifiers = fs
+    .readFileSync(file, 'utf8')
+    .matchAll(/\b(?:from|import)\s*\(?\s*['"](\.{1,2}\/[^'"]+)['"]/g)
+  for (const [, specifier] of specifiers) {
+    collectImports(path.posix.join(path.posix.dirname(file), specifier))
+  }
+}
+collectImports('index.js')
+
+const required = new Set([...expected, ...imported])
 const unexpected = packed.filter((file) => !expected.includes(file))
-const missing = expected.filter((file) => !packed.includes(file))
+const missing = [...required].filter((file) => !packed.includes(file))
 
 for (const file of unexpected) {
   console.error(`Unexpected file in the package: ${file}`)
