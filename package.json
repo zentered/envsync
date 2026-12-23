@@ -34,7 +34,7 @@
     "lint": "eslint --fix .",
     "start": "node index.js",
     "test": "node --loader=esmock --test",
-    "prepare": "husky",
+    "prepare": "husky || true",
     "prepublishOnly": "npm run check:package"
   },
   "commitlint": {

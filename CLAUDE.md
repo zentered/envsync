@@ -35,8 +35,10 @@ values from GCP Secrets Manager, and writes them to a `.env` file.
   (`"a\nb`), read `K=x#y` as `x#y`, and read `A="x\nB=z\nC="y"` with extra keys.
   Node 22.16.0, 22.21.0 and 26.13 read these as Node 22.21 does: one `K`, `x`
   for `x#y`, and no extra keys
-- A `keyfile.json` for GCP service account authentication must be present in the
-  working directory
+- Google Cloud credentials through Application Default Credentials
+  (`gcloud auth application-default login`, or
+  `GOOGLE_APPLICATION_CREDENTIALS`). The CLI does not read a `keyfile.json` from
+  the working directory
 - The first variable in `.env.example` must be `GCP_PROJECT` or
   `GCLOUD_PROJECT_ID`
 
